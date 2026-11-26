@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skallamanns spåkule</title>
+<style>
+  :root{--bg:#140d26;--card:#22173d;--violet:#9b6bff;--gold:#f5c96a;--txt:#f1ecff;--mut:#b3a7d4}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+  body{min-height:100vh;background:radial-gradient(ellipse at top,#2e1d5c 0%,var(--bg) 65%)}
+  .stars{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 20% 30%,#fff8,transparent),radial-gradient(1px 1px at 70% 20%,#fff6,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#fff5,transparent),radial-gradient(1px 1px at 85% 60%,#fff7,transparent),radial-gradient(1px 1px at 10% 70%,#fff5,transparent),radial-gradient(1.5px 1.5px at 60% 45%,#fff4,transparent)}
+  .wrap{position:relative;max-width:480px;margin:0 auto;padding:20px 16px 40px}
+  header{text-align:center;padding:8px 0 14px}
+  h1{font-size:26px;letter-spacing:.5px}
+  header p{color:var(--mut);font-size:14px;margin-top:4px}
+  nav{display:flex;gap:6px;background:var(--card);padding:5px;border-radius:14px;position:sticky;top:8px;z-index:5}
+  nav button{flex:1;border:0;background:transparent;color:var(--mut);font:600 13px inherit;font-family:inherit;padding:10px 4px;border-radius:10px;cursor:pointer}
+  nav button.on{background:var(--violet);color:#fff}
+  section{display:none;margin-top:18px}
+  section.on{display:block}
+  .card{background:var(--card);border-radius:16px;padding:18px;margin-bottom:14px;border:1px solid rgba(155,107,255,.2)}
+  h2{font-size:20px;margin-bottom:8px}
+  h3{font-size:16px;margin-bottom:6px;color:var(--gold)}
+  p{line-height:1.5}
+  .mut{color:var(--mut);font-size:14px}
+  /* spåkule */
+  .stage{position:relative;display:flex;flex-direction:column;align-items:center;padding:10px 0 0}
+  .headwrap{position:relative;width:230px;height:250px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+  .aura{position:absolute;left:50%;top:44%;width:300px;height:300px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(170,120,255,.9) 0%,rgba(120,70,255,.35) 40%,transparent 70%);opacity:0;transition:opacity .15s;pointer-events:none}
+  .ear{position:absolute;top:120px;width:34px;height:52px;background:#e9b896;border-radius:50%}
+  .ear.l{left:4px}.ear.r{right:4px}
+  .head{position:absolute;left:20px;top:0;width:190px;height:220px;border-radius:50% 50% 46% 46%/56% 56% 44% 44%;background:radial-gradient(circle at 38% 26%,#ffe6d2 0%,#f3c6a5 30%,#e2a880 70%,#c98b66 100%);box-shadow:inset -10px -14px 30px rgba(120,60,30,.35)}
+  .shine{position:absolute;left:52px;top:22px;width:62px;height:34px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.95),rgba(255,255,255,0) 70%);transform:rotate(-18deg)}
+  .face{position:absolute;left:0;right:0;top:118px;text-align:center}
+  .eyes{display:flex;justify-content:center;gap:42px}
+  .eyes i{width:12px;height:12px;border-radius:50%;background:#3a2418;display:block;transition:transform .2s}
+  .head.glow .eyes i{background:#c9a8ff;box-shadow:0 0 10px #c9a8ff}
+  .mouth{width:44px;height:16px;border-bottom:4px solid #8a4a35;border-radius:0 0 30px 30px;margin:24px auto 0}
+  .base{width:200px;height:26px;margin-top:-8px;border-radius:50%;background:linear-gradient(#6b4a1f,#3d2a10);box-shadow:0 8px 24px #0008}
+  .meter{width:200px;height:8px;background:#0006;border-radius:6px;margin:18px auto 0;overflow:hidden}
+  .meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--gold))}
+  .instr{text-align:center;color:var(--mut);font-size:14px;margin-top:10px;min-height:20px}
+  .prophecy{margin-top:16px;text-align:center;min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .prophecy .t{font-family:Georgia,serif;font-size:21px;line-height:1.4;font-style:italic;opacity:0;transform:translateY(8px);transition:all .5s}
+  .prophecy .t.show{opacity:1;transform:none}
+  .btn{border:0;background:var(--violet);color:#fff;font:700 15px inherit;font-family:inherit;padding:11px 24px;border-radius:999px;cursor:pointer;margin-top:14px;display:none}
+  .btn.show{display:inline-block}
+  .origin{text-align:center;font-size:13px;color:var(--mut);margin-top:22px;padding:12px;border-top:1px solid #ffffff14}
+  /* stilling */
+  .doc{background:#fbf8f1;color:#211a2c;border-radius:6px;padding:22px 20px;box-shadow:0 10px 30px #0008}
+  .doc h2{font-size:19px}
+  .doc .sub{font-size:13px;color:#6a5f78;margin-bottom:14px}
+  .doc h4{font-size:14px;text-transform:uppercase;letter-spacing:1px;color:#5b35b8;margin:16px 0 6px}
+  .doc ul{padding-left:18px}
+  .doc li{margin:6px 0;line-height:1.45;font-size:15px}
+  .doc .note{font-size:13px;color:#6a5f78}
+  .checks{list-style:none;padding:0!important}
+  .checks li::before{content:"☑ ";color:#2e8b4b;font-weight:700}
+  .stampw{text-align:center;margin-top:14px}
+  .stamp{display:inline-block;border:3px solid #5b35b8;color:#5b35b8;padding:4px 10px;transform:rotate(-6deg);font:800 13px system-ui;letter-spacing:1px}
+  /* svarguide */
+  details{background:var(--card);border-radius:14px;margin-bottom:10px;border:1px solid rgba(155,107,255,.2);overflow:hidden}
+  summary{list-style:none;padding:16px;cursor:pointer;font-weight:700;display:flex;gap:10px;align-items:flex-start}
+  summary::-webkit-details-marker{display:none}
+  summary .e{font-size:20px;line-height:1}
+  summary::after{content:"+";margin-left:auto;color:var(--violet);font-size:20px;line-height:1}
+  details[open] summary::after{content:"–"}
+  .ans{padding:0 16px 16px 46px;font-size:15px;line-height:1.5}
+  .ans .q{color:var(--mut);font-style:italic;margin-bottom:8px}
+  .ans .a{background:rgba(155,107,255,.12);border-left:3px solid var(--violet);padding:10px 12px;border-radius:8px}
+  .relay{background:linear-gradient(135deg,#2b1d4d,#1d1436);border:1px solid var(--gold)}
+  .relay ol{padding-left:20px;margin-top:8px}.relay li{margin:8px 0;line-height:1.45;font-size:15px}
+  .dict{background:#fbf8f1;color:#211a2c;border-radius:6px;padding:22px 20px;box-shadow:0 10px 30px #0008;margin-top:14px}
+  .dict h2{font-family:Georgia,serif;font-size:22px}
+  .dict .sub{font-size:13px;color:#6a5f78;margin-bottom:10px}
+  .entry{padding:12px 0;border-top:1px solid #e3dccb}
+  .entry .w{font-family:Georgia,serif;font-weight:700;font-size:19px}
+  .entry .c{font-style:italic;color:#6a5f78;font-size:13px;margin-left:6px}
+  .entry p{font-size:15px;margin-top:4px}
+  .entry .ex{color:#5b35b8;font-style:italic;font-size:14px;margin-top:4px}
+  .share{display:block;margin:16px auto 0;border:0;background:#5b35b8;color:#fff;font:700 14px system-ui;padding:10px 20px;border-radius:999px;cursor:pointer}
+  table.ros{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  .ros th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#6a5f78;padding:6px 4px;border-bottom:2px solid #211a2c}
+  .ros td{padding:8px 4px;border-bottom:1px solid #e3dccb;vertical-align:top;line-height:1.35}
+  .ros .r{display:inline-block;min-width:26px;text-align:center;font-weight:800;border-radius:6px;padding:2px 4px;color:#fff}
+  .hi{background:#c0392b}.md{background:#d98b13}.lo{background:#2e8b4b}
+  .praise{margin-top:14px;padding:14px;background:#efe8ff;border-left:4px solid #5b35b8;border-radius:6px;font-size:15px;line-height:1.5}
+  .sig{display:flex;justify-content:space-between;margin-top:24px;gap:10px}
+  .sig div{flex:1;border-top:1px solid #211a2c;padding-top:4px;font-size:11px;text-align:center;color:#6a5f78}
+  .sig span{display:block;font-family:"Brush Script MT","Segoe Script","Snell Roundhand",cursive;font-size:24px;color:#1c2b6b;margin-bottom:-2px;min-height:30px}
+  footer{text-align:center;color:var(--mut);font-size:13px;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<div class="wrap">
+  <header>
+    <h1>🔮 Skallamanns spåkule</h1>
+    <p>Til Kristian – for en hverdag uten Marius</p>
+  </header>
+
+  <nav>
+    <button class="on" data-t="kule">Spåkula</button>
+    <button data-t="rolle">Rollen</button>
+    <button data-t="svar">Vibeke</button>
+    <button data-t="avtale">Avtalen</button>
+  </nav>
+
+  <!-- SPÅKULE -->
+  <section id="kule" class="on">
+    <div class="stage">
+      <div class="headwrap" id="hw">
+        <div class="aura" id="aura"></div>
+        <div class="ear l"></div><div class="ear r"></div>
+        <div class="head" id="head">
+          <div class="shine"></div>
+          <div class="face"><div class="eyes"><i></i><i></i></div><div class="mouth"></div></div>
+        </div>
+      </div>
+      <div class="base"></div>
+      <div class="meter"><i id="meter"></i></div>
+      <div class="instr" id="instr">Gni på hodet for å se inn i fremtiden ✋</div>
+      <div class="prophecy"><div class="t" id="proph"></div><button class="btn" id="again">Gni igjen</button></div>
+    </div>
+  </section>
+
+  <!-- ROLLEN -->
+  <section id="rolle">
+    <div class="doc">
+      <h2>Stillingsbeskrivelse: Den sterke og høye</h2>
+      <div class="sub">Ledig fra 27.11.2026 · Tiltredelse: umiddelbart · Søker: allerede valgt</div>
+
+      <h4>Bakgrunn</h4>
+      <p style="font-size:15px;line-height:1.5">Stillingen består av to deler. <b>Den høye</b> har alltid vært din. Åpne vinduer, ta tak i ting. Marius har aldri vært i nærheten. <b>Den sterke</b> var opprinnelig også din, men ble lånt bort til Marius en periode. Nå har han blitt tjukk og begynt i Sandefjord. Rollen er din igjen.</p>
+
+      <h4>Arbeidsoppgaver</h4>
+      <ul>
+        <li><b>Bære bord og stoler</b> til og fra workshops. Lange armer gir plass til to stoler i hver hånd. Dette forventes utnyttet.</li>
+        <li><b>Åpne vinduer</b> når lufta blir tung. Typisk etter runde tre av samme tema.</li>
+        <li><b>Ta tak i ting.</b> Bokstavelig: alt på øverste hylle. Overført: alt ingen andre tar tak i.</li>
+        <li><b>Gå foran. Fort.</b> <span class="note">NB: Madelen har ikke dine bein. Vent ved dørene.</span></li>
+        <li><b>Trekke Vibeke ut av loopen.</b> Tidligere Marius sitt ansvar. Se fanen «Vibeke».</li>
+        <li><b>Holde designtankegangen i live</b> når Vibeke bare vil Jinxe det til.</li>
+	<li><b>Faktisk få ting til å skje</b> Når det blir for mye prat.</li>
+        <li><b>Være KI-nerden på huset.</b> Et stort ansvar hviler på dine skuldre nå.</li>
+        <li><b>Passe på Vibeke.</b> Hun spiser og hviler ikke nok. Spåkula er påfylt for dette formålet.</li>
+      </ul>
+
+      <h4>Kvalifikasjoner</h4>
+      <ul class="checks">
+        <li>Lange armer og lange bein</li>
+        <li>Rekkevidde til vinduslåser</li>
+        <li>Skallet hode med dokumentert spåkraft (og språkkraft)</li>
+        <li>Godteridrevet</li>
+        <li>Erfaring med geiter, ender og vanskelige interessenter</li>
+      </ul>
+      <div class="stampw"><div class="stamp">GODKJENT AV MARIUS</div></div>
+    </div>
+
+    <div class="card relay" style="margin-top:18px">
+      <h2>🏃 Stafettpinnen</h2>
+      <p>Du har tatt over GitHub-repoene, prototypekoden og alle de små appene. Noe av det er vanskelig å forstå. Det er ikke deg. Det er koden.</p>
+      <h3 style="margin-top:14px">Når noe ikke funker</h3>
+      <ol>
+        <li>Forklar problemet høyt til en and. Du har flere.</li>
+        <li>Lim feilmeldingen inn i en KI og be om forklaring «som om jeg er designer».</li>
+        <li>Sjekk om det bare er cachen. Det er ofte cachen.</li>
+        <li><b>Ring Marius.</b> Fri support, livet ut. Ingen dumme spørsmål, bare dumme commits.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SVARGUIDE + ORDBOK -->
+  <section id="svar">
+    <div class="card">
+      <h2>Slik svarer du Sjefa</h2>
+      <p class="mut">Før var det Marius som fullførte setningene til Vibeke og trakk henne ut av loopene. Nå er det deg. Her er noen ferdige svar.</p>
+    </div>
+
+    <details><summary><span class="e">🔁</span>Vibeke går i loop</summary>
+      <div class="ans"><div class="q">«Men altså, hvis vi tenker på det der igjen…»</div>
+      <div class="a">Oppsummer i én setning: «Så det vi har landet er …» Følg opp med: «Dette har vi snakket om.» </div></div></details>
+
+    <details><summary><span class="e">🚪</span>Vibeke kommer inn i rommet midt i en setning</summary>
+      <div class="ans"><div class="q">«…og det er jo derfor vi ikke kan gjøre det sånn.»</div>
+      <div class="a">Svar: «Helt enig.» Still så et åpent spørsmål: «Hva er det viktigste her for deg?» Konteksten kommer innen fem minutter. Som regel.</div></div></details>
+
+    <details><summary><span class="e">🤫</span>Vibeke sladrer</summary>
+      <div class="ans"><div class="q">«Har du hørt hva som skjedde i går?»</div>
+      <div class="a">Lytt. Nikk. Tenk på hvor mye du savner Marius.</div></div></details>
+
+    <details><summary><span class="e">👀</span>Vibeke sier noe upassende om noen</summary>
+      <div class="ans"><div class="q">«Han hadde så vakre øyne.» / «Jeg tror han har en diagnose.»</div>
+      <div class="a">Hold deg rolig i båten, skru på transkripsjon og lagre det i vår hemmelige Vibeke-mappe i Teams</div></div></details>
+
+    <details><summary><span class="e">🏃‍♀️</span>Vibeke slutter å lytte og går i loop</summary>
+      <div class="ans"><div class="q">«Neida, jeg er ikke sulten. Jeg løper heller.»</div>
+      <div class="a">Spør om det er tid for lunsj.</div></div></details>
+
+    <details><summary><span class="e">💬</span>Noen spør hvem som kan ta Teams / Innsida / Lists</summary>
+      <div class="ans"><div class="q">«Kristian, kan ikke du bare…?»</div>
+      <div class="a">Svar raskt, før blikkene lander på deg: «Det burde vi egentlig lage en KI-agent til.» Du har kjøpt deg minst to uker. Bruk dem til å faktisk lage agenten.</div></div></details>
+
+    <details><summary><span class="e">📞</span>Ingenting av dette funker</summary>
+      <div class="ans"><div class="a">Ring Marius. Han svarer. </div></div></details>
+
+    <div class="dict" id="dict">
+      <h2>Vibekeordboka</h2>
+      <div class="sub">Til Madelen. Overleveres av Kristian.</div>
+      <div class="entry"><span class="w">allergi</span><span class="c">subst.</span>
+        <p>Sterk motvilje mot en atferd, holdning, aktivitet eller «form». Har ingenting med pollen å gjøre.</p>
+        <div class="ex">«Jeg har litt allergi for sånne møter.»</div></div>
+      <div class="entry"><span class="w">form</span><span class="c">subst.</span>
+        <p>Hvordan noen virker, eller hvordan noe legges frem. Dårlig form kan ødelegge innholdet i det man sier. <i>Se også: allergi.</i></p>
+        <div class="ex">«Innholdet var for så vidt bra, men formen …»</div></div>
+      <div class="entry"><span class="w">jinxe det til</span><span class="c">verb</span>
+        <p>Å få til noe på tross av rammeforhold eller kommunal kontekst, ofte på bekostning av fag, metode og teori.</p>
+        <div class="ex">«Vi får bare jinxe det til.»</div></div>
+      <div class="entry"><span class="w">gnage</span><span class="c">verb</span>
+        <p>Å mase eller følge opp noe til det skjer.</p>
+        <div class="ex">«Jeg skal gnage på det.»</div></div>
+      <div class="entry"><span class="w">loop</span><span class="c">subst.</span>
+        <p>Tilstand der samme tema diskuteres for fjerde gang. Avbrytes av Kristian.</p></div>
+      <button class="share" id="share">Del ordboka med Madelen</button>
+    </div>
+  </section>
+
+  <!-- AVTALEN -->
+  <section id="avtale">
+    <div class="doc">
+      <h2>ROS-analyse</h2>
+      <div class="sub">Risiko og sårbarhet ved å jobbe med Marius og Vibeke · S = sannsynlighet, K = konsekvens (1–5)</div>
+      <table class="ros">
+        <tr><th>Hendelse</th><th>S×K</th><th>Tiltak</th></tr>
+        <tr><td>Marius og Vibeke fullfører hverandres setninger. Kristian får ikke ordet.</td><td><span class="r hi">5×4</span></td><td>Kristian tildeles fast taletid. Bruker høyden.</td></tr>
+        <tr><td>Vibeke går i loop. Marius er ikke der.</td><td><span class="r hi">5×4</span></td><td>Kristian overtar loop-avbryterrollen.</td></tr>
+        <tr><td>Marius har laget en prototype på GitHub som ingen forstår.</td><td><span class="r hi">4×4</span></td><td>Ring Marius.</td></tr>
+        <tr><td>Kristian blir sittende med Teams og Lists mens de to andre «innoverer».</td><td><span class="r hi">5×3</span></td><td>Se intensjonsavtalen, § 2.</td></tr>
+        <tr><td>Drøyhetsnivået overstiger kommunale normer.</td><td><span class="r md">5×2</span></td><td>Kristian åpner et vindu og ser ut.</td></tr>
+        <tr><td>De to andre snakker om konsulenthus. Kristian føler seg utenfor.</td><td><span class="r md">3×3</span></td><td>Denne avtalen.</td></tr>
+        <tr><td>Kristian slutter å finne seg i det.</td><td><span class="r lo">1×5</span></td><td>Godteri.</td></tr>
+      </table>
+      <div class="praise"><b>Konklusjon:</b> Det er objektivt slitsomt å jobbe med oss to. Du har gjort det med ro, høyt hode og veldig god designtankegang. Det har gjort oss bedre. Det har gjort arbeidet bedre. Takk.</div>
+    </div>
+
+    <div class="doc" style="margin-top:18px">
+      <h2>Intensjonsavtale</h2>
+      <div class="sub">om tilknytning til fremtidig konsulenthus</div>
+      <ul style="list-style:none;padding:0">
+        <li><b style="color:#5b35b8">§ 1</b> Kristian tilbys rollen <i>Seniorrådgiver for design, høyde og ro</i>.</li>
+        <li><b style="color:#5b35b8">§ 2</b> Kristian skal aldri ha ansvar for Teams, Innsida eller Lists. Dette skrives inn i vedtektene.</li>
+        <li><b style="color:#5b35b8">§ 3</b> Kristian har vetorett når de to andre fullfører hverandres setninger i mer enn ti minutter.</li>
+        <li><b style="color:#5b35b8">§ 4</b> Godteribudsjettet er ubegrenset. (Ikke juridisk bindende.)</li>
+        <li><b style="color:#5b35b8">§ 5</b> Andrikker godtas ikke som betalingsmiddel.</li>
+        <li><b style="color:#5b35b8">§ 6</b> Kristian kan takke nei. Han er uansett invitert når Grunnleggerreserven åpnes.</li>
+      </ul>
+      <div class="sig">
+        <div><span>Marius</span>Partner M.</div>
+        <div><span></span>Partner D. (signerer når hun er ute av loopen)</div>
+        <div><span>Kristian</span>Seniorrådgiver K.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Takk for nåtiden. Vi ses i fremtiden. 🔮<br>– Marius</footer>
+</div>
+
+<script>
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));
+});
+
+const P=[
+ 'Jeg ser … en ny sak i brukerstøtteportalen.',
+ 'Jeg ser … fire andrikker på Finn. Fortsatt ikke hentet.',
+ 'Jeg ser … en SharePoint-liste. Den ser deg også.',
+ 'Jeg ser … noen som sier «Kristan, kan du fikse en nedtelling på Innsida?»',
+ 'Jeg ser … en KI-agent som tar over Teams-oppgavene dine. Endelig fri.',
+ 'Jeg ser … fjorten stoler som skal bæres. Ingen andre melder seg.',
+ 'Jeg ser … et vindu som må åpnes. Bare du når opp.',
+ 'Jeg ser … en workshop der du går så fort at Madelen må jogge.',
+ 'Jeg ser … Vibeke komme inn midt i en setning. Om cirka fire minutter.',
+ 'Jeg ser … Vibeke som går i loop. Du vet hva du må gjøre.',
+ 'Jeg ser … godteri. Mye godteri. Fremtiden er søt.',
+ 'Jeg ser … en geit som spiser noe den ikke burde.',
+ 'Jeg ser … et Finn-varsel: «Er andrikken fortsatt tilgjengelig?» Den er det.',
+ 'Jeg ser … deg forklare designtankegang til noen som bare ville ha en KI-bot.',
+ 'Jeg ser … en GitHub-feilmelding. Det er cachen.',
+ 'Jeg ser … Marius ringe fra Sandefjord for å pitche en ide om samarbeid for en crazy KI-løsning.',
+ 'Jeg ser … en app du vibe-kodet som funker på første forsøk.',
+ 'Jeg ser … at du er den sterke igjen. Rollen var aldri Marius sin.',
+ 'Jeg ser … Vibeke starte en setning med "har du tid". Nei, vent. Det var bare en drøm.',
+ 'Jeg ser … Madelen si «jeg har litt allergi for det». Hun har lest ordboka.',
+ 'Jeg ser … et konsulenthus i fremtiden. De trenger noen som når opp til vinduene.',
+ 'Jeg ser … at du bygger noe med KI som får Marius til å bli litt misunnelig.'
+];
+let bag=[];function next(){if(!bag.length)bag=P.map((_,i)=>i).sort(()=>Math.random()-.5);return P[bag.pop()];}
+
+const hw=document.getElementById('hw'),head=document.getElementById('head'),aura=document.getElementById('aura'),meter=document.getElementById('meter'),instr=document.getElementById('instr'),proph=document.getElementById('proph'),again=document.getElementById('again');
+const NEED=900;let rub=0,down=false,lx=0,ly=0,done=false;
+const lines=['Gni på hodet for å se inn i fremtiden ✋','Mer … spåkula våkner …','Nesten … jeg ser noe …','Bildet klarner …'];
+function upd(){const p=Math.min(1,rub/NEED);meter.style.width=p*100+'%';aura.style.opacity=p*0.9;head.classList.toggle('glow',p>0.5);instr.textContent=lines[Math.min(3,Math.floor(p*4))];
+  if(p>=1&&!done){done=true;down=false;proph.textContent=next();proph.classList.add('show');again.classList.add('show');instr.textContent='✨ Spåkula har talt ✨';if(navigator.vibrate)navigator.vibrate(60);}}
+hw.addEventListener('pointerdown',e=>{if(done)return;down=true;lx=e.clientX;ly=e.clientY;hw.setPointerCapture(e.pointerId);});
+hw.addEventListener('pointermove',e=>{if(!down||done)return;rub+=Math.hypot(e.clientX-lx,e.clientY-ly);lx=e.clientX;ly=e.clientY;upd();});
+['pointerup','pointercancel'].forEach(ev=>hw.addEventListener(ev,()=>down=false));
+again.onclick=()=>{done=false;rub=0;proph.classList.remove('show');again.classList.remove('show');setTimeout(()=>proph.textContent='',300);upd();};
+// sakte nedkjøling hvis man slutter å gni
+document.getElementById('share').onclick=async()=>{
+  const t=[...document.querySelectorAll('#dict .entry')].map(e=>e.querySelector('.w').textContent+': '+e.querySelector('p').textContent).join('\n\n');
+  const txt='Vibekeordboka (fra Kristian)\n\n'+t;
+  try{if(navigator.share){await navigator.share({title:'Vibekeordboka',text:txt});return;}}catch(e){return;}
+  try{await navigator.clipboard.writeText(txt);document.getElementById('share').textContent='Kopiert! Lim inn til Madelen';}catch(e){}
+};
+setInterval(()=>{if(!down&&!done&&rub>0){rub=Math.max(0,rub-25);upd();}},100);
+</script>
+</body>
+</html>
