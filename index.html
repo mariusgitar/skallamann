@@ -15,7 +15,7 @@
   h1{font-size:26px;letter-spacing:.5px}
   header p{color:var(--mut);font-size:14px;margin-top:4px}
   nav{display:flex;gap:6px;background:var(--card);padding:5px;border-radius:14px;position:sticky;top:8px;z-index:5}
-  nav button{flex:1;border:0;background:transparent;color:var(--mut);font:600 13px inherit;font-family:inherit;padding:10px 4px;border-radius:10px;cursor:pointer}
+  nav button{flex:1;border:0;background:transparent;color:var(--mut);font:600 12.5px inherit;font-family:inherit;padding:10px 2px;border-radius:10px;cursor:pointer}
   nav button.on{background:var(--violet);color:#fff}
   section{display:none;margin-top:18px}
   section.on{display:block}
@@ -89,6 +89,11 @@
   .sig{display:flex;justify-content:space-between;margin-top:24px;gap:10px}
   .sig div{flex:1;border-top:1px solid #211a2c;padding-top:4px;font-size:11px;text-align:center;color:#6a5f78}
   .sig span{display:block;font-family:"Brush Script MT","Segoe Script","Snell Roundhand",cursive;font-size:24px;color:#1c2b6b;margin-bottom:-2px;min-height:30px}
+  .letter{background:#fbf6ee;color:#2a1d16;border-radius:6px;padding:26px 22px;box-shadow:0 10px 30px #0008;font-family:Georgia,"Times New Roman",serif}
+  .letter p{font-size:16px;line-height:1.6;margin:0 0 14px}
+  .letter .greet{font-size:20px;margin-bottom:16px}
+  .letter ul{margin:0 0 14px 18px}.letter li{font-size:16px;line-height:1.55;margin:4px 0}
+  .letter .sign{font-family:"Brush Script MT","Segoe Script","Snell Roundhand",cursive;font-size:30px;color:#1c2b6b;margin-top:6px}
   footer{text-align:center;color:var(--mut);font-size:13px;margin-top:24px}
 </style>
 </head>
@@ -105,6 +110,7 @@
     <button data-t="rolle">Rollen</button>
     <button data-t="svar">Vibeke</button>
     <button data-t="avtale">Avtalen</button>
+    <button data-t="takk">Takk</button>
   </nav>
 
   <!-- SPÅKULE -->
@@ -142,7 +148,7 @@
         <li><b>Gå foran. Fort.</b> <span class="note">NB: Madelen har ikke dine bein. Vent ved dørene.</span></li>
         <li><b>Trekke Vibeke ut av loopen.</b> Tidligere Marius sitt ansvar. Se fanen «Vibeke».</li>
         <li><b>Holde designtankegangen i live</b> når Vibeke bare vil Jinxe det til.</li>
-	<li><b>Faktisk få ting til å skje</b> Når det blir for mye prat.</li>
+	<li><b>Faktisk få ting til å skje</b> når det blir for mye prat.</li>
         <li><b>Være KI-nerden på huset.</b> Et stort ansvar hviler på dine skuldre nå.</li>
         <li><b>Passe på Vibeke.</b> Hun spiser og hviler ikke nok. Spåkula er påfylt for dette formålet.</li>
       </ul>
@@ -152,6 +158,7 @@
         <li>Lange armer og lange bein</li>
         <li>Rekkevidde til vinduslåser</li>
         <li>Skallet hode med dokumentert spåkraft (og språkkraft)</li>
+        <li>Evne til å si noe smart og produktivt når alle andre går i loop</li>
         <li>Godteridrevet</li>
         <li>Erfaring med geiter, ender og vanskelige interessenter</li>
       </ul>
@@ -263,6 +270,19 @@
     </div>
   </section>
 
+  <!-- TAKK -->
+  <section id="takk">
+    <div class="letter">
+      <p class="greet">Kristian.</p>
+      <p>Gøy med apper og tøys og moro, men jeg vil også si du har vært en skikkelig kul og sindig kompis, og en kollega jeg alltid har kunnet stole på.</p>
+      <p>Du er ROA sjæl. Du står stødig uansett hva som skjer. Når Vibeke og jeg går i loop, er det du som sier den ene smarte setningen som får oss videre.</p>
+      <p>Du har tatt de gærne og rotete tankene, ideene og konseptene mine og fått dem til å gi mening. Og så har du levert. Hver gang.</p>
+      <p>Sammen med Vibeke har dette vært verdens beste team. Vi har hatt latterkrampe nesten hver dag, og samtidig har vi dyttet hverandre faglig så vi alle har blitt bedre. Jeg har alltid visst at dere stilte opp når det trengtes.</p>
+      <p>Takk for alt. LØFTET er i gode hender.</p>
+      <div class="sign">Marius</div>
+    </div>
+  </section>
+
   <footer>Takk for nåtiden. Vi ses i fremtiden. 🔮<br>– Marius</footer>
 </div>
 
@@ -276,7 +296,7 @@ const P=[
  'Jeg ser … en ny sak i brukerstøtteportalen.',
  'Jeg ser … fire andrikker på Finn. Fortsatt ikke hentet.',
  'Jeg ser … en SharePoint-liste. Den ser deg også.',
- 'Jeg ser … noen som sier «Kristan, kan du fikse en nedtelling på Innsida?»',
+ 'Jeg ser … noen som sier «Kristian, kan du fikse en nedtelling på Innsida?»',
  'Jeg ser … en KI-agent som tar over Teams-oppgavene dine. Endelig fri.',
  'Jeg ser … fjorten stoler som skal bæres. Ingen andre melder seg.',
  'Jeg ser … et vindu som må åpnes. Bare du når opp.',
